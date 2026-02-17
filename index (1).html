@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sessão Estratégica ZAIS — Diagnóstico de Posicionamento Digital Gratuito</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A6FFF;
+  --blue-dark:#0D1B2E;
+  --blue-mid:#112240;
+  --blue-light:#EBF2FF;
+  --orange:#F97316;
+  --orange-dark:#EA6A0A;
+  --orange-light:#FEF3EA;
+  --white:#FFFFFF;
+  --gray-50:#F8FAFC;
+  --gray-100:#F1F5F9;
+  --gray-200:#E2E8F0;
+  --gray-400:#94A3B8;
+  --gray-600:#475569;
+  --gray-800:#1E293B;
+  --text:#1E293B;
+  --max-w:1100px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 28px}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;line-height:1.1;letter-spacing:-0.03em}
+h2{font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:800;line-height:1.15;letter-spacing:-0.025em}
+h3{font-size:1.05rem;font-weight:700;line-height:1.3}
+p{font-size:1rem;line-height:1.75}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Inter',sans-serif;font-size:1rem;font-weight:700;padding:16px 32px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 4px 20px rgba(26,111,255,0.35)}
+.btn-blue:hover{background:#0D5EE8;transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,111,255,0.45)}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 4px 20px rgba(249,115,22,0.35)}
+.btn-orange:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(249,115,22,0.45)}
+.btn-lg{font-size:1.1rem;padding:20px 40px}
+
+/* TAGS */
+.tag{display:inline-block;font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:20px}
+.tag-blue{background:var(--blue-light);color:var(--blue)}
+.tag-dark{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.tag-orange{background:var(--orange-light);color:var(--orange-dark)}
+
+.divider{width:56px;height:4px;background:var(--blue);border-radius:2px;margin:20px auto 0}
+.divider-left{margin-left:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,27,46,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06);padding:16px 0;transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,0.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:36px;width:auto}
+.nav-cta{font-size:0.88rem;font-weight:700;color:#fff;background:var(--blue);padding:10px 22px;border-radius:5px;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:#0D5EE8}
+
+/* HERO */
+#hero{background:var(--blue-dark);padding:150px 0 90px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 65% 40%,rgba(26,111,255,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:center}
+.hero-tag{display:inline-block;font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:24px;background:rgba(26,111,255,0.15);color:var(--blue);border:1px solid rgba(26,111,255,0.3)}
+.hero-left h1{color:#fff;margin-bottom:24px}
+.hero-left h1 em{color:var(--blue);font-style:normal}
+.hero-sub{color:rgba(255,255,255,0.7);font-size:1.1rem;margin-bottom:36px;max-width:520px}
+.hero-micro{font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:14px;letter-spacing:0.03em}
+.hero-proof{display:flex;align-items:center;gap:40px;margin-top:40px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.1)}
+.proof-num{font-size:1.8rem;font-weight:900;color:var(--blue);display:block;line-height:1}
+.proof-label{font-size:0.7rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px}
+
+/* HERO CARD */
+.hero-card{background:#fff;border-radius:16px;padding:36px 32px;box-shadow:0 24px 80px rgba(0,0,0,0.45)}
+.card-title{font-size:1rem;font-weight:800;color:var(--blue-dark);text-align:center;margin-bottom:4px}
+.card-sub{font-size:0.8rem;color:var(--gray-400);text-align:center;margin-bottom:24px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:0.78rem;font-weight:600;color:var(--gray-600);margin-bottom:5px}
+.form-group input,.form-group select{width:100%;padding:12px 14px;border:1.5px solid var(--gray-200);border-radius:6px;font-size:0.9rem;font-family:'Inter',sans-serif;color:var(--blue-dark);background:var(--gray-50);transition:border-color 0.2s;appearance:none}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--blue);background:#fff}
+.form-group input::placeholder{color:var(--gray-400)}
+.card-btn{width:100%;justify-content:center;margin-top:6px}
+.card-privacy{font-size:0.72rem;color:var(--gray-400);text-align:center;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* SECTIONS */
+section{padding:100px 0}
+.s-gray{background:var(--gray-50)}
+.s-dark{background:var(--blue-dark)}
+.s-white{background:#fff}
+.section-head{text-align:center;margin-bottom:56px}
+.section-head h2{color:var(--blue-dark)}
+.section-head h2.white{color:#fff}
+.section-head p{color:var(--gray-600);margin:16px auto 0;max-width:580px}
+.section-head p.white{color:rgba(255,255,255,0.6)}
+
+/* S2 PROVA */
+.prova-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.prova-text h2{color:var(--blue-dark);margin-bottom:24px}
+.prova-text p{color:var(--gray-600);margin-bottom:14px;max-width:500px}
+.prova-text strong{color:var(--blue-dark)}
+.ba-card{border-radius:12px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.1)}
+.ba-section{padding:24px 28px}
+.ba-before{background:#FEF2F2}
+.ba-after{background:#F0FDF4}
+.ba-divider-bar{background:var(--blue-dark);color:#fff;text-align:center;padding:13px;font-size:0.8rem;font-weight:700;letter-spacing:0.04em}
+.ba-label{font-size:0.68rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px}
+.ba-before .ba-label{color:#DC2626}
+.ba-after .ba-label{color:#16A34A}
+.ba-list{list-style:none}
+.ba-list li{font-size:0.88rem;color:var(--gray-800);padding:5px 0;display:flex;align-items:flex-start;gap:10px}
+.ba-before .ba-list li::before{content:'✕';color:#DC2626;font-weight:700;flex-shrink:0;margin-top:1px}
+.ba-after .ba-list li::before{content:'✓';color:#16A34A;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* S3 IDENTIFICACAO */
+.ident-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ident-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color 0.2s,box-shadow 0.2s;cursor:default}
+.ident-card:hover{border-color:var(--blue);box-shadow:0 4px 20px rgba(26,111,255,0.1)}
+.ident-icon{width:44px;height:44px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ident-icon svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ident-card h3{font-size:0.92rem;color:var(--blue-dark);margin:0}
+.ident-card p{font-size:0.85rem;color:var(--gray-600);line-height:1.55;max-width:100%}
+.ident-cta{text-align:center;margin-top:48px}
+.ident-cta p{color:var(--gray-600);margin-bottom:24px;font-size:0.97rem}
+
+/* S4 SESSAO */
+.timeline{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:90px 1fr;gap:28px;padding-bottom:40px;position:relative}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:44px;top:48px;bottom:0;width:2px;background:rgba(255,255,255,0.08)}
+.tl-time{text-align:right;padding-top:2px}
+.tl-mins{font-size:1.4rem;font-weight:900;color:var(--blue);display:block;line-height:1}
+.tl-mins-label{font-size:0.65rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.1em}
+.tl-dot{position:absolute;left:37px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid var(--blue-dark);box-shadow:0 0 0 3px rgba(26,111,255,0.3)}
+.tl-content{padding-left:16px}
+.tl-content h3{color:#fff;font-size:1rem;margin-bottom:8px}
+.tl-content p{color:rgba(255,255,255,0.6);font-size:0.88rem;max-width:100%}
+.sessao-result{max-width:700px;margin:48px auto 0;background:rgba(26,111,255,0.08);border:1.5px solid rgba(26,111,255,0.25);border-radius:12px;padding:28px 32px;display:flex;gap:18px;align-items:flex-start}
+.result-icon svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.sessao-result h3{color:var(--blue);font-size:0.95rem;margin-bottom:10px}
+.sessao-result ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sessao-result ul li{color:rgba(255,255,255,0.7);font-size:0.88rem;display:flex;gap:8px;align-items:flex-start}
+.sessao-result ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:7px}
+
+/* S5 PASSOS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step-card{background:#fff;border:1.5px solid var(--gray-200);border-radius:12px;padding:36px 28px 28px;position:relative;margin-top:18px}
+.step-num{position:absolute;top:-18px;left:28px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:0.9rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(26,111,255,0.4)}
+.step-card h3{color:var(--blue-dark);margin-bottom:10px}
+.step-card p{color:var(--gray-600);font-size:0.88rem;max-width:100%;line-height:1.6}
+.step-time{font-size:0.72rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.1em;margin-top:18px}
+.step-icon{width:36px;height:36px;margin-bottom:14px}
+.step-icon svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* S6 CLIENTES SLIDER */
+.slider-wrap{overflow:hidden;position:relative;width:100%}
+.slider-wrap::before,.slider-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.slider-wrap::before{left:0;background:linear-gradient(to right,var(--white),transparent)}
+.slider-wrap::after{right:0;background:linear-gradient(to left,var(--white),transparent)}
+.slider-track{display:flex;gap:24px;width:max-content;margin-bottom:16px}
+.slider-track.reverse{animation:slideReverse 35s linear infinite}
+.slider-track.forward{animation:slideForward 30s linear infinite}
+@keyframes slideForward{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes slideReverse{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+.client-logo{height:60px;width:auto;max-width:180px;object-fit:contain;padding:0 20px;background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:10px;transition:border-color 0.2s;flex-shrink:0}
+.client-logo:hover{border-color:var(--blue)}
+
+/* S7 OFERTA */
+.oferta-card{max-width:660px;margin:0 auto;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);border-radius:16px;padding:48px 48px;text-align:center}
+.oferta-name{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:900;color:#fff;margin-bottom:8px}
+.oferta-name em{color:var(--blue);font-style:normal}
+.oferta-price{color:rgba(255,255,255,0.45);font-size:0.92rem;margin-bottom:36px}
+.oferta-list-label{font-size:0.68rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);text-align:left;margin-bottom:16px}
+.oferta-list{list-style:none;text-align:left;margin-bottom:36px;display:flex;flex-direction:column;gap:14px}
+.oferta-list li{display:flex;gap:14px;align-items:flex-start;color:rgba(255,255,255,0.82);font-size:0.92rem;line-height:1.5}
+.oferta-list li svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2.5;flex-shrink:0;margin-top:3px}
+.oferta-micro{color:rgba(255,255,255,0.3);font-size:0.78rem;margin-top:14px}
+
+/* S8 VIDEOS */
+.video-marquee-wrap{overflow:hidden;position:relative}
+.video-marquee-wrap::before,.video-marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+.video-marquee-wrap::before{left:0;background:linear-gradient(to right,var(--gray-50),transparent)}
+.video-marquee-wrap::after{right:0;background:linear-gradient(to left,var(--gray-50),transparent)}
+.video-track{display:flex;gap:20px;width:max-content;animation:slideForward 40s linear infinite}
+.video-card{width:280px;flex-shrink:0;border-radius:14px;overflow:hidden;position:relative;cursor:pointer}
+.video-card-inner{background:linear-gradient(160deg,var(--blue-mid),var(--blue-dark));aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;transition:transform 0.2s}
+.video-card:hover .video-card-inner{transform:scale(1.02)}
+.play-btn{width:50px;height:50px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(26,111,255,0.5);flex-shrink:0}
+.play-btn svg{width:18px;height:18px;fill:#fff;margin-left:2px}
+.video-name{color:#fff;font-size:0.82rem;font-weight:700;text-align:center}
+.video-sector{color:rgba(255,255,255,0.5);font-size:0.7rem;text-align:center;margin-top:2px}
+
+/* S9 ANITA */
+.anita-grid{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:center}
+.anita-photo-wrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.18);width:350px;height:400px}
+.anita-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.anita-photo-label{position:absolute;bottom:0;left:0;right:0;padding:24px;text-align:center;background:rgba(13,27,46,0.85);backdrop-filter:blur(8px)}
+.anita-photo-label strong{color:#fff;display:block;font-size:0.97rem}
+.anita-photo-label span{color:rgba(255,255,255,0.55);font-size:0.78rem}
+.anita-right h2{color:var(--blue-dark);margin-bottom:16px}
+.anita-lead{color:var(--gray-600);font-size:1rem;margin-bottom:28px;max-width:500px}
+.creds{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.cred{display:flex;gap:14px;align-items:flex-start}
+.cred svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2.5;flex-shrink:0;margin-top:3px}
+.cred-text{font-size:0.9rem;color:var(--text);line-height:1.5}
+.cred-text strong{color:var(--blue-dark)}
+
+/* S10 GARANTIA */
+.garantia-inner{max-width:740px;margin:0 auto;text-align:center}
+.g-badge{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid));margin:0 auto 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--blue);box-shadow:0 8px 32px rgba(13,27,46,0.2)}
+.g-num{font-size:2rem;font-weight:900;color:var(--blue);line-height:1}
+.g-text{font-size:0.6rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:0.1em}
+.garantia-inner h2{color:var(--blue-dark);margin-bottom:16px}
+.garantia-inner p{color:var(--gray-600);margin:0 auto;max-width:580px}
+.garantia-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;text-align:left}
+.g-item{background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:10px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start}
+.g-item svg{width:18px;height:18px;stroke:var(--blue);fill:none;stroke-width:2.5;flex-shrink:0;margin-top:2px}
+.g-item-text h3{font-size:0.88rem;color:var(--blue-dark);margin-bottom:4px}
+.g-item-text p{font-size:0.82rem;color:var(--gray-600);max-width:100%;line-height:1.55}
+
+/* S11 FAQ */
+.faq-list{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:#fff;border:1.5px solid var(--gray-200);border-radius:10px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Inter',sans-serif;font-size:0.92rem;font-weight:600;color:var(--blue-dark);transition:color 0.2s;gap:16px}
+.faq-q:hover{color:var(--blue)}
+.faq-q .faq-icon{width:24px;height:24px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.25s,background 0.2s}
+.faq-q .faq-icon svg{width:12px;height:12px;stroke:var(--blue);fill:none;stroke-width:2.5;transition:transform 0.25s}
+.faq-item.open .faq-q{color:var(--blue)}
+.faq-item.open .faq-q .faq-icon{background:var(--blue);transform:rotate(45deg)}
+.faq-item.open .faq-q .faq-icon svg{stroke:#fff}
+.faq-a{display:none;padding:0 26px 22px;font-size:0.88rem;color:var(--gray-600);line-height:1.7;border-top:1px solid var(--gray-100);padding-top:18px}
+.faq-item.open .faq-a{display:block}
+
+/* S12 CTA FINAL */
+#cta-final{background:var(--blue-dark);padding:120px 0;position:relative;overflow:hidden}
+#cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 110%,rgba(249,115,22,0.1) 0%,transparent 65%);pointer-events:none}
+.cta-inner{text-align:center;max-width:700px;margin:0 auto;position:relative}
+.urgency-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,0.12);color:var(--orange);border:1px solid rgba(249,115,22,0.3);border-radius:100px;padding:8px 18px;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:28px}
+.urgency-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+#cta-final h2{color:#fff;margin-bottom:18px}
+#cta-final h2 em{color:var(--blue);font-style:normal}
+#cta-final p{color:rgba(255,255,255,0.6);font-size:1rem;margin:0 auto 40px;max-width:500px}
+.cta-micro{color:rgba(255,255,255,0.3);font-size:0.78rem;margin-top:18px;letter-spacing:0.02em}
+
+/* FOOTER */
+footer{background:var(--gray-800);padding:48px 0;text-align:center}
+.footer-logo img{height:32px;width:auto;margin-bottom:12px}
+footer p{color:var(--gray-400);font-size:0.8rem;margin:0 auto}
+.footer-links{display:flex;gap:28px;justify-content:center;margin-top:18px}
+.footer-links a{color:var(--gray-400);font-size:0.8rem;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--blue)}
+footer .copy{margin-top:20px;font-size:0.75rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{display:none}
+  .prova-grid,.anita-grid{grid-template-columns:1fr;gap:48px}
+  .ident-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid{grid-template-columns:1fr;gap:32px}
+  .garantia-grid{grid-template-columns:1fr}
+  .hero-proof{flex-wrap:wrap;gap:20px}
+  section{padding:72px 0}
+}
+@media(max-width:580px){
+  .ident-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="container nav-inner">
+    <div class="nav-logo">
+      <a href="#hero">
+        <img src="https://i.imgur.com/placeholder-logo.png" alt="ZAIS Digital Solutions" onerror="this.outerHTML='<span style=\'font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:-0.03em\'>zais<span style=\'color:#1A6FFF\'>.</span>io</span>'">
+      </a>
+    </div>
+    <a href="#cta-final" class="nav-cta">Agendar Sessão Gratuita</a>
+  </div>
+</nav>
+
+<!-- S1 HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-tag">Sessão Estratégica ZAIS · Gratuita</div>
+        <h1>Em 50 minutos, você descobre por que sua indústria é <em>invisível para os clientes certos</em> e como se posicionar para ser encontrado e escolhido sem depender de preço.</h1>
+        <p class="hero-sub">Diagnóstico de posicionamento digital real. Você sai sabendo exatamente por que seu marketing não converte e o que mudar primeiro na sua comunicação.</p>
+        <a href="https://wa.me/5511988157104?text=Olá Anita, quero agendar minha Sessão Estratégica ZAIS" class="btn btn-blue btn-lg">Quero minha Sessão Gratuita →</a>
+        <p class="hero-micro">100% gratuito. Via Zoom. Sem compromisso.</p>
+        <div class="hero-proof">
+          <div>
+            <span class="proof-num">25+</span>
+            <span class="proof-label">Anos de consultoria</span>
+          </div>
+          <div>
+            <span class="proof-num">50min</span>
+            <span class="proof-label">Diagnóstico real</span>
+          </div>
+          <div>
+            <span class="proof-num">30 dias</span>
+            <span class="proof-label">Garantia de clareza</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="card-title">Agende sua Sessão Estratégica</p>
+        <p class="card-sub">50 minutos · Gratuito · Sem compromisso</p>
+        <div class="form-group">
+          <label>Seu nome</label>
+          <input type="text" placeholder="Ex: Marcelo Souza">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp com DDD</label>
+          <input type="tel" placeholder="(11) 99999-9999">
+        </div>
+        <div class="form-group">
+          <label>Faturamento mensal</label>
+          <select>
+            <option value="" disabled selected>Selecione</option>
+            <option>R$ 30k a R$ 80k por mês</option>
+            <option>R$ 80k a R$ 150k por mês</option>
+            <option>R$ 150k a R$ 300k por mês</option>
+            <option>Acima de R$ 300k por mês</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Setor da indústria</label>
+          <input type="text" placeholder="Ex: metalurgia, plástico, alimentos">
+        </div>
+        <a href="https://wa.me/5511988157104" class="btn btn-orange card-btn">Agendar agora →</a>
+        <p class="card-privacy">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Seus dados não serão compartilhados
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S2 PROVA -->
+<section class="s-gray">
+  <div class="container">
+    <div class="prova-grid">
+      <div class="prova-text">
+        <span class="tag tag-blue">Por que funciona</span>
+        <h2>O problema não é falta de marketing. É marketing sem posicionamento claro.</h2>
+        <div class="divider divider-left" style="margin-bottom:24px"></div>
+        <p>A maioria das indústrias B2B investe em anúncios, agência e redes sociais sem ter definido a base da comunicação: proposta de valor clara, posicionamento de marca e mensagem certa para o cliente certo.</p>
+        <p>Resultado: investimento em tráfego que atrai curioso, não comprador. Conteúdo que não gera autoridade. Marca que não é lembrada.</p>
+        <p>A Sessão Estratégica ZAIS começa onde o problema realmente está, antes do marketing, na raiz da comunicação.</p>
+      </div>
+      <div>
+        <div class="ba-card">
+          <div class="ba-section ba-before">
+            <div class="ba-label">Sem o método ZAIS</div>
+            <ul class="ba-list">
+              <li>Marketing sem estratégia de posicionamento</li>
+              <li>Decisões baseadas em achismo</li>
+              <li>Preço como único diferencial comunicado</li>
+              <li>Mensagem genérica que não diferencia</li>
+              <li>Crescimento desordenado e sem autoridade de marca</li>
+            </ul>
+          </div>
+          <div class="ba-divider-bar">50 minutos de diagnóstico</div>
+          <div class="ba-section ba-after">
+            <div class="ba-label">Com o método ZAIS</div>
+            <ul class="ba-list">
+              <li>Posicionamento claro que atrai o cliente ideal</li>
+              <li>Decisões baseadas em dados e diagnóstico</li>
+              <li>Valor percebido que elimina guerra de preço</li>
+              <li>Mensagem específica para o público certo</li>
+              <li>Presença digital que gera autoridade e confiança</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 IDENTIFICACAO -->
+<section class="s-white">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-blue">Você se identifica?</span>
+      <h2>Isso acontece no seu marketing?</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="ident-grid">
+      <div class="ident-card">
+        <div class="ident-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3>Investe em marketing mas não sabe o ROI</h3>
+        <p>Gasta com anúncios e agência, mas não consegue medir o retorno real de cada canal.</p>
+      </div>
+      <div class="ident-card">
+        <div class="ident-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Perde propostas para concorrentes menores</h3>
+        <p>Empresas com menos estrutura vencem porque comunicam melhor o valor, não porque são melhores.</p>
+      </div>
+      <div class="ident-card">
+        <div class="ident-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Sua marca não aparece para quem importa</h3>
+        <p>Você existe, mas o cliente ideal não te encontra. A presença digital não reflete o tamanho real do seu negócio.</p>
+      </div>
+      <div class="ident-card">
+        <div class="ident-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Mensagem que não diferencia</h3>
+        <p>Seu site, redes sociais e materiais dizem a mesma coisa que o concorrente. Não há razão clara para escolher você.</p>
+      </div>
+      <div class="ident-card">
+        <div class="ident-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Conteúdo que não gera cliente</h3>
+        <p>Posta, mas não converte. O conteúdo não traduz autoridade em oportunidade comercial real.</p>
+      </div>
+      <div class="ident-card">
+        <div class="ident-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>Agência que não entende seu negócio</h3>
+        <p>Já trocou de agência. Pedem briefing, entregam post bonito, não entendem o mercado industrial B2B.</p>
+      </div>
+    </div>
+    <div class="ident-cta">
+      <p>Se você marcou ao menos 2 itens, a Sessão Estratégica é para você.</p>
+      <a href="https://wa.me/5511988157104" class="btn btn-blue">Quero meu diagnóstico gratuito →</a>
+    </div>
+  </div>
+</section>
+
+<!-- S4 SESSAO -->
+<section class="s-dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-dark">O que acontece na sessão</span>
+      <h2 class="white">50 minutos estruturados. Não é bate-papo. É diagnóstico.</h2>
+      <p class="white">Cada bloco de tempo tem um objetivo claro. Você sai com mapa na mão, não com promessa.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">
+          <span class="tl-mins">0 a 15</span>
+          <span class="tl-mins-label">minutos</span>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h3>Entendemos seu modelo de negócio</h3>
+          <p>Mapeamos sua operação, canais de venda, ticket médio, público-alvo e estrutura comercial atual.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">
+          <span class="tl-mins">15 a 33</span>
+          <span class="tl-mins-label">minutos</span>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h3>Identificamos gargalos e oportunidades</h3>
+          <p>Diagnóstico profundo sobre posicionamento, diferenciação, precificação e funil de vendas. Onde está o vazamento?</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">
+          <span class="tl-mins">35 a 50</span>
+          <span class="tl-mins-label">minutos</span>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h3>Traçamos o plano de ação prioritário</h3>
+          <p>Você sai com as 3 ações mais urgentes para destravar crescimento nos próximos 90 dias.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sessao-result">
+      <div class="result-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div>
+        <h3>Entregáveis</h3>
+        <ul>
+          <li>Diagnóstico completo do seu modelo de negócio</li>
+          <li>Mapa de gargalos com priorização clara</li>
+          <li>Plano de ação com 3 passos imediatos</li>
+          <li>Clareza sobre onde investir e onde parar de investir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 PASSOS -->
+<section class="s-gray">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-blue">Simples e rápido</span>
+      <h2>Do agendamento ao diagnóstico em 3 passos.</h2>
+      <p>Sem burocracia. Em menos de 2 minutos você já está com a sessão marcada.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Agende pelo WhatsApp</h3>
+        <p>Clique no botão, envie uma mensagem e escolha o melhor horário para você.</p>
+        <div class="step-time">2 minutos</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <h3>Sessão via Zoom</h3>
+        <p>Diagnóstico estratégico ao vivo com Anita Camara. Estruturado e objetivo.</p>
+        <div class="step-time">50 minutos</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Receba seu diagnóstico</h3>
+        <p>Em até 24h, você recebe o resumo com o plano de ação por e-mail.</p>
+        <div class="step-time">24 horas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 CLIENTES -->
+<section class="s-white" style="overflow:hidden">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-blue">Clientes ZAIS</span>
+      <h2>Empresas que decidiram parar de adivinhar.</h2>
+      <div class="divider"></div>
+    </div>
+  </div>
+  <div style="margin-top:48px">
+    <div class="slider-wrap" style="margin-bottom:16px">
+      <div class="slider-track forward">
+        <img src="base_vip_logo.png" alt="Base VIP" class="client-logo">
+        <img src="Bendito_crepe_logo.png" alt="Bendito Chocolate" class="client-logo">
+        <img src="Lavish_logo.png" alt="Lavish" class="client-logo">
+        <img src="Logo_rildy_redondo.png" alt="Rildy Brand" class="client-logo">
+        <img src="maesp_logo.png" alt="MAESP" class="client-logo">
+        <img src="base_vip_logo.png" alt="Base VIP" class="client-logo">
+        <img src="Bendito_crepe_logo.png" alt="Bendito Chocolate" class="client-logo">
+        <img src="Lavish_logo.png" alt="Lavish" class="client-logo">
+        <img src="Logo_rildy_redondo.png" alt="Rildy Brand" class="client-logo">
+        <img src="maesp_logo.png" alt="MAESP" class="client-logo">
+      </div>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-track reverse">
+        <img src="Oggi_logo.png" alt="Oggi Sorvetes" class="client-logo">
+        <img src="piemonte_seguros.png" alt="Piemonte Seguros" class="client-logo">
+        <img src="planeta_terra_logo.jpeg" alt="Planeta Terra" class="client-logo">
+        <img src="Recanto_dos_sabias_logo.png" alt="Recanto dos Sabiás" class="client-logo">
+        <img src="RObson_sereno_logo.jpeg" alt="Robson Sereno" class="client-logo">
+        <img src="Oggi_logo.png" alt="Oggi Sorvetes" class="client-logo">
+        <img src="piemonte_seguros.png" alt="Piemonte Seguros" class="client-logo">
+        <img src="planeta_terra_logo.jpeg" alt="Planeta Terra" class="client-logo">
+        <img src="Recanto_dos_sabias_logo.png" alt="Recanto dos Sabiás" class="client-logo">
+        <img src="RObson_sereno_logo.jpeg" alt="Robson Sereno" class="client-logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 OFERTA -->
+<section class="s-dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-dark">A sessão</span>
+      <h2 class="white">O que você recebe na Sessão Estratégica ZAIS.</h2>
+    </div>
+    <div class="oferta-card">
+      <div class="oferta-name">Sessão Estratégica <em>ZAIS</em></div>
+      <div class="oferta-price">50 minutos · Via Zoom · 100% Gratuita</div>
+      <div class="oferta-list-label">O que está incluído</div>
+      <ul class="oferta-list">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Diagnóstico completo do seu posicionamento digital</strong> — análise de como sua marca aparece e é percebida pelo mercado hoje</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Mapeamento de gargalos de comunicação</strong> — o que está impedindo o cliente certo de escolher você</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Análise de proposta de valor na comunicação</strong> — como você comunica seu diferencial e por que não está convertendo</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Plano de ação com 3 prioridades imediatas</strong> — o que mudar primeiro para gerar resultado em 90 dias</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span><strong>Resumo executivo enviado por e-mail em 24h</strong> — documento com os pontos do diagnóstico para você implementar</span>
+        </li>
+      </ul>
+      <a href="https://wa.me/5511988157104?text=Olá Anita, quero agendar minha Sessão Estratégica ZAIS" class="btn btn-orange btn-lg">Agendar minha Sessão Gratuita →</a>
+      <p class="oferta-micro">Segunda a sexta, 8h às 18h · São Paulo e Brasil inteiro via Zoom</p>
+    </div>
+  </div>
+</section>
+
+<!-- S8 VIDEOS -->
+<section class="s-gray" style="overflow:hidden">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-blue">Depoimentos em vídeo</span>
+      <h2>Ouça de quem já viveu a transformação.</h2>
+      <div class="divider"></div>
+    </div>
+  </div>
+  <div style="margin-top:48px">
+    <div class="video-marquee-wrap">
+      <div class="video-track">
+        <div class="video-card" onclick="playVideo('Rildy.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Rildy Brand</div><div class="video-sector">Moda e Estilo</div></div></div>
+        <div class="video-card" onclick="playVideo('Video_esc__dentista.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Clínica Odontológica</div><div class="video-sector">Saúde e Bem-estar</div></div></div>
+        <div class="video-card" onclick="playVideo('Video_loja.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Varejo Especializado</div><div class="video-sector">Comércio</div></div></div>
+        <div class="video-card" onclick="playVideo('Video_cliente_whatsapp.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Cliente Satisfeito</div><div class="video-sector">Depoimento</div></div></div>
+        <div class="video-card" onclick="playVideo('1_video_fim_do_mes.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Resultado Mensal</div><div class="video-sector">Case de Sucesso</div></div></div>
+        <div class="video-card" onclick="playVideo('Rildy.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Rildy Brand</div><div class="video-sector">Moda e Estilo</div></div></div>
+        <div class="video-card" onclick="playVideo('Video_esc__dentista.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Clínica Odontológica</div><div class="video-sector">Saúde e Bem-estar</div></div></div>
+        <div class="video-card" onclick="playVideo('Video_loja.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Varejo Especializado</div><div class="video-sector">Comércio</div></div></div>
+        <div class="video-card" onclick="playVideo('Video_cliente_whatsapp.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Cliente Satisfeito</div><div class="video-sector">Depoimento</div></div></div>
+        <div class="video-card" onclick="playVideo('1_video_fim_do_mes.mp4')"><div class="video-card-inner"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-name">Resultado Mensal</div><div class="video-sector">Case de Sucesso</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de Video -->
+<div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:1000;align-items:center;justify-content:center" onclick="closeVideo()">
+  <div style="max-width:90vw;max-height:90vh;position:relative" onclick="event.stopPropagation()">
+    <button onclick="closeVideo()" style="position:absolute;top:-40px;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;padding:0 10px">&times;</button>
+    <video id="modalVideo" controls style="width:100%;height:auto;border-radius:12px">
+      <source id="modalVideoSource" src="" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<!-- S9 ANITA -->
+<section class="s-gray">
+  <div class="container">
+    <div class="anita-grid">
+      <div class="anita-photo-wrap">
+        <img src="anita-camara.jpg" alt="Anita Camara, CEO e Fundadora da ZAIS Digital Solutions" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#112240,#0D1B2E);align-items:center;justify-content:center;font-size:5rem;opacity:0.2">AC</div>
+        <div class="anita-photo-label">
+          <strong>Anita Camara</strong>
+          <span>CEO e Fundadora, ZAIS Digital Solutions</span>
+        </div>
+      </div>
+      <div class="anita-right">
+        <span class="tag tag-blue">Quem conduz sua sessão</span>
+        <h2>Anita Camara</h2>
+        <div class="divider divider-left" style="margin-bottom:24px"></div>
+        <p class="anita-lead">25 anos de experiência. Economista, ex-Engenheira de Qualidade de Software. Ajudou dezenas de indústrias a sair da guerra de preço e construir crescimento sustentável através de posicionamento digital estratégico e comunicação de valor.</p>
+        <div class="creds">
+          <div class="cred">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="cred-text"><strong>Economista</strong> formada com especialização em estratégia</span>
+          </div>
+          <div class="cred">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="cred-text"><strong>Ex-Engenheira de Qualidade de Software</strong> — método estruturado, sem improviso</span>
+          </div>
+          <div class="cred">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="cred-text"><strong>25 anos de consultoria</strong> para indústrias B2B</span>
+          </div>
+          <div class="cred">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="cred-text"><strong>Especialista em posicionamento</strong> e diferenciação competitiva</span>
+          </div>
+          <div class="cred">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="cred-text"><strong>Fundadora da ZAIS Digital Solutions</strong> — criadora do Método ZAIS</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5511988157104" class="btn btn-orange">Agendar sessão com Anita →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S10 GARANTIA -->
+<section class="s-white">
+  <div class="container">
+    <div class="garantia-inner">
+      <div class="g-badge">
+        <span class="g-num">30</span>
+        <span class="g-text">dias de garantia</span>
+      </div>
+      <span class="tag tag-blue">Risco zero</span>
+      <h2>Garantia de Clareza ZAIS</h2>
+      <div class="divider" style="margin-bottom:20px"></div>
+      <p>Se você não sair com pelo menos 3 insights acionáveis, a sessão não valeu e você ganha uma próxima dentro de 30 dias, e é por nossa conta. Sem burocracia. Sem questionamento.</p>
+      <div class="garantia-grid">
+        <div class="g-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="g-item-text">
+            <h3>Clareza total ou sessão grátis</h3>
+            <p>Se você não sair com pelo menos 3 insights acionáveis, a sessão não valeu e a próxima é por nossa conta.</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="g-item-text">
+            <h3>Sem pitch de vendas</h3>
+            <p>A sessão é diagnóstico puro. Não vamos tentar vender nada durante ou após a conversa.</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="g-item-text">
+            <h3>Confidencialidade absoluta</h3>
+            <p>Tudo que for discutido na sessão é 100% confidencial. Seus dados e estratégias estão seguros.</p>
+          </div>
+        </div>
+        <div class="g-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="g-item-text">
+            <h3>Suporte pós-sessão de 30 dias</h3>
+            <p>Dúvidas sobre o plano de ação? Tem 30 dias para nos consultar sem custo adicional.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S11 FAQ -->
+<section class="s-gray">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag tag-blue">Dúvidas frequentes</span>
+      <h2>Antes de agendar.</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          A sessão é realmente gratuita?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Sim. 100% gratuita e sem compromisso. Nenhum dado de cartão é solicitado. Nenhuma cobrança é feita.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Preciso preparar algo antes?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Não é necessário. Mas se quiser, pode trazer exemplos de materiais de comunicação, seu site ou redes sociais. Ajuda a enriquecer o diagnóstico.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Vocês vão tentar me vender algo?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Não durante a sessão. O objetivo é entregar diagnóstico real. Se fizer sentido avançar, apresentamos opções após a sessão, sem pressão.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Minha empresa é pequena. A sessão serve pra mim?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Se você fatura acima de R$ 30 mil por mês e investe em marketing sem ver retorno claro, a sessão foi feita para você.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quanto tempo até eu ver resultados?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Clareza sobre posicionamento: imediata, na própria sessão. Resultados de comunicação: 60 a 90 dias após implementação das mudanças.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso participar com meu sócio ou equipe?
+          <span class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-a">Sim, e recomendamos. Quanto mais pessoas-chave na sessão, mais rico o diagnóstico e mais alinhada a implementação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S12 CTA FINAL -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="urgency-badge">
+        <span class="urgency-dot"></span>
+        Vagas limitadas por semana
+      </div>
+      <h2>Você chegou longe demais para continuar <em>sem saber o que está travando.</em></h2>
+      <p>50 minutos. Gratuito. Sem compromisso. Você sai com diagnóstico real ou a sessão não valeu nada.</p>
+      <a href="https://wa.me/5511988157104?text=Olá Anita, quero agendar minha Sessão Estratégica ZAIS" class="btn btn-orange btn-lg">Agendar minha Sessão Estratégica →</a>
+      <p class="cta-micro">WhatsApp: (11) 98815-7104 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f794989a9285949e969bb78d969e84939e909e83969b84989b82839e989984d99e98">[email&#160;protected]</a> · zais.io</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">
+      <img src="Logo_zais_sem_fundo.png" alt="ZAIS Digital Solutions" onerror="this.outerHTML='<span style=\'font-size:1.4rem;font-weight:900;color:#fff;letter-spacing:-0.03em\'>zais<span style=\'color:#1A6FFF\'>.</span>io</span>'">
+    </div>
+    <p>ZAIS Digital Solutions · zais.io · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6e0d01030b1c0d070f022e140f071d0a0709071a0f021d01021b1a0701001d400701">[email&#160;protected]</a></p>
+    <div class="footer-links">
+      <a href="https://wa.me/5511988157104">WhatsApp</a>
+      <a href="https://linkedin.com/in/zaisdigitalsolutions">LinkedIn</a>
+      <a href="https://instagram.com/zais.io">Instagram</a>
+      <a href="https://zais.io">Site</a>
+    </div>
+    <p class="copy">© 2026 ZAIS Digital Solutions. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+function playVideo(src){
+  const modal=document.getElementById('videoModal');
+  const video=document.getElementById('modalVideo');
+  const source=document.getElementById('modalVideoSource');
+  source.src=src;
+  video.load();
+  modal.style.display='flex';
+  video.play();
+}
+function closeVideo(){
+  const modal=document.getElementById('videoModal');
+  const video=document.getElementById('modalVideo');
+  video.pause();
+  video.currentTime=0;
+  modal.style.display='none';
+}
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('main-nav');
+  nav.classList.toggle('scrolled',window.scrollY>20);
+});
+</script></body>
+</html>
